@@ -1,0 +1,44 @@
+name: Suggest or correct a tool
+description: Propose a new tool, or correct an existing entry in the matrix
+labels: ["tool"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository (owner/name)
+      placeholder: example-org/example-tool
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Is this a new tool or a correction?
+      options: ["New tool", "Correction to an existing entry"]
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Pipeline stage
+      options:
+        - 1. Data Ingestion & Prep
+        - 2. Model Ingestion & Supply Chain
+        - 3. Training & Fine-Tuning
+        - 4. Pre-Deployment Evaluation (CI/CD)
+        - 5. Runtime & Production Inference
+        - 6. Continuous Offensive Testing
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does, in your own words
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here, or what is wrong with the current entry
+  - type: markdown
+    attributes:
+      value: "Please do not include client names, credentials, personal data or working exploit code."
